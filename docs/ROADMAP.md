@@ -5,6 +5,8 @@
 
 This roadmap supersedes neither the current manual-only release boundary nor the hardware acceptance gates in [DJI Mini 3 automation](dji-mini-3-automation.md). Change operational scope only in a reviewed release after the relevant evidence is obtained. Preserve the manual workflow throughout. No swarm, BVLOS, unattended operation, geofence bypass or raw motor control is in scope.
 
+**Fleet policy:** multi-aircraft operation remains disabled, including multi-pilot operation within this application. Maintain a multi-aircraft inventory and offline simulation research only. No user setting or imported document can unlock operational capability. A future release requires documented applicable authorization, verified scope/conditions and separately reviewed software and hardware acceptance. A waiver is not itself software validation. Android remains the priority; experimental Docker QA is deferred.
+
 ## Baseline and evidence
 
 - Baseline: manual field dashboard, typed missions, fleet, operators, zones and evidence, manual status, Chronicle, local storage and WebODM manifest exports.

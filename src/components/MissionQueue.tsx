@@ -1,3 +1,4 @@
+import { missionStartBlocker, multiAircraftNotice } from '../domain/operatingPolicy';
 import type { Mission, MissionStatus, SurveyProject } from '../domain/types';
 
 interface MissionQueueProps {
@@ -27,6 +28,7 @@ export function MissionQueue({
     <section className="panel" aria-labelledby="mission-queue-title">
       <p className="eyebrow">Manual mission queue</p>
       <h2 id="mission-queue-title">One-drone survey workflow</h2>
+      <p className="safety-note" role="note">{multiAircraftNotice} Mission status is manual bookkeeping, not aircraft control.</p>
       <div className="mission-layout">
         <div className="mission-list" aria-label="Mission list">
           {project.missions.map((mission) => (
@@ -66,6 +68,7 @@ function FlightCard({ mission, project, onMissionStatusChange, onChecklistToggle
   const relatedZones = project.zones.filter((zone) => mission.related_zone_ids.includes(zone.zone_id));
   const drone = project.fleet.find((item) => item.drone_id === mission.assigned_drone_id);
   const operator = project.operators.find((item) => item.operator_id === mission.assigned_operator_id);
+  const startBlocker = missionStartBlocker(project, mission.mission_id);
 
   return (
     <article className="flight-card" aria-label={`${mission.name} flight card`}>
@@ -87,10 +90,11 @@ function FlightCard({ mission, project, onMissionStatusChange, onChecklistToggle
         Mission status
         <select value={mission.status} onChange={(event) => onMissionStatusChange(mission.mission_id, event.target.value as MissionStatus)}>
           {missionStatuses.map((status) => (
-            <option value={status} key={status}>{formatStatus(status)}</option>
+            <option value={status} key={status} disabled={status === 'in_progress' && startBlocker !== null && mission.status !== 'in_progress'}>{formatStatus(status)}</option>
           ))}
         </select>
       </label>
+      {startBlocker && <p className="warning-box" role="status">{startBlocker}</p>}
 
       <div>
         <h4>Related zones</h4>

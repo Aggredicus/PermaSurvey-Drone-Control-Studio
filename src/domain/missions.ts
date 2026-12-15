@@ -1,3 +1,4 @@
+import { assertManualMissionStart } from './operatingPolicy';
 import type { ChecklistItem, MissionStatus, SurveyProject } from './types';
 
 export function updateMissionStatus(
@@ -5,6 +6,7 @@ export function updateMissionStatus(
   missionId: string,
   status: MissionStatus,
 ): SurveyProject {
+  if (status === 'in_progress') assertManualMissionStart(project, missionId);
   return {
     ...project,
     updated_at: new Date().toISOString(),

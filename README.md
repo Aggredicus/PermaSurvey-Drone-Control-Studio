@@ -58,6 +58,8 @@ The first implementation establishes:
 
 ## Safety Boundary
 
+**Multi-drone operation is locked.** Aircraft inventory and offline research do not grant flight authority. The release policy in `src/domain/operatingPolicy.ts` forbids simultaneous aircraft operation and aircraft commands; the manual mission queue allows one in-progress record at a time. There is no user-accessible unlock. A future change requires applicable written authorization (including a Part 107.35 waiver where required), verified operating conditions, independent safety review and a separately approved release. Existing DJI integration is read-only, and the record lock cannot control aircraft or other devices.
+
 This repository is for field operations planning and evidence management. It must not implement or imply autonomous drone control, single-pilot multi-drone control, beyond-visual-line-of-sight operation, or swarm behavior.
 
 Use language like:

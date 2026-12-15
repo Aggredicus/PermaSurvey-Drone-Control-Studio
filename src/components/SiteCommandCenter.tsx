@@ -1,5 +1,6 @@
 import { getMissingEvidence, getEvidenceCompletionPercent } from '../domain/evidence';
 import { getNextAction, getSurveyProgressPercent } from '../domain/missions';
+import { multiAircraftNotice } from '../domain/operatingPolicy';
 import type { SurveyProject } from '../domain/types';
 
 interface SiteCommandCenterProps {
@@ -36,7 +37,7 @@ export function SiteCommandCenter({ project, onResetDemo }: SiteCommandCenterPro
         </article>
         <article className="metric-card">
           <span>{project.fleet.length}</span>
-          <p>Drone in fleet-ready model</p>
+          <p>Aircraft inventory (not active connections)</p>
         </article>
       </div>
 
@@ -46,7 +47,7 @@ export function SiteCommandCenter({ project, onResetDemo }: SiteCommandCenterPro
       </div>
 
       <div className="safety-note">
-        <strong>Safety boundary:</strong> manual flight planning and evidence verification only. No autonomous flight control, waypoint execution, collision avoidance, or swarm behavior.
+        <strong>Safety boundary:</strong> manual flight planning and evidence verification only. No autonomous flight control, waypoint execution, collision avoidance, or swarm behavior. {multiAircraftNotice}
       </div>
 
       <button className="secondary-button" type="button" onClick={onResetDemo}>
