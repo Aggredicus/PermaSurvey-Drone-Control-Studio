@@ -17,6 +17,7 @@ import { isHostedDemo, loadProject, resetProject, saveProject } from './storage/
 
 export default function App() {
   const [project, setProject] = useState<SurveyProject>(() => loadProject());
+  const [missionError, setMissionError] = useState('');
   const [selectedMissionId, setSelectedMissionId] = useState(project.missions[0]?.mission_id ?? '');
 
   useEffect(() => {
@@ -53,13 +54,18 @@ export default function App() {
   }
 
   function handleMissionStatus(missionId: string, status: MissionStatus) {
-    const nextProject = recordProjectEvent(
-      updateMissionStatus(project, missionId, status),
-      status === 'complete' ? 'mission_completed' : 'mission_status_changed',
-      { status },
-      { type: 'mission', id: missionId },
-    );
-    updateProject(nextProject);
+    setMissionError('');
+    try {
+      const nextProject = recordProjectEvent(
+        updateMissionStatus(project, missionId, status),
+        status === 'complete' ? 'mission_completed' : 'mission_status_changed',
+        { status },
+        { type: 'mission', id: missionId },
+      );
+      updateProject(nextProject);
+    } catch (error) {
+      setMissionError(error instanceof Error ? error.message : 'Mission status change blocked.');
+    }
   }
 
   function handleChecklistToggle(missionId: string, phase: 'preflight' | 'postflight', checklistItemId: string) {
@@ -145,6 +151,7 @@ export default function App() {
   }
 
   function handleResetDemo() {
+    setMissionError('');
     const nextProject = resetProject();
     setProject(nextProject);
     setSelectedMissionId(nextProject.missions[0]?.mission_id ?? '');
@@ -179,6 +186,7 @@ export default function App() {
         onUpdateEvidenceRequirement={handleUpdateEvidenceRequirement}
       />
 
+      {missionError && <p role="alert" className="warning-box">{missionError}</p>}
       <MissionQueue
         project={project}
         selectedMissionId={selectedMission?.mission_id}
